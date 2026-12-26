@@ -1,0 +1,2 @@
+type Props = { eyebrow?: string; title: string; description?: string };
+export function SectionHeading({ eyebrow, title, description }: Props) { return <div className="max-w-2xl space-y-3">{eyebrow && <p className="text-xs font-semibold uppercase tracking-[.18em] text-primary sm:text-sm">{eyebrow}</p>}<h2 className="font-heading text-balance text-[clamp(2rem,5vw,3.25rem)] font-semibold leading-tight">{title}</h2>{description && <p className="leading-7 text-muted-foreground">{description}</p>}</div>; }

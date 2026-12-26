@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+﻿# DIOMIR Professional
 
-## Getting Started
+DIOMIR Professional is a prestige hair care website built with Next.js 16 App Router, React 19, TypeScript, Tailwind CSS v4, Motion for React, and Lucide React.
 
-First, run the development server:
+## Run locally
 
-```bash
+```powershell
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## UI architecture
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Aceternity UI is the preferred source for new animated visual components. Components are kept in `src/components/ui/3d-card.tsx` and use the existing `@/lib/utils` class helper, Tailwind tokens, and installed `motion` package. The free Aceternity 3D Card pattern is adapted in `src/components/ui/3d-card.tsx` and used by product cards. The sticky header now uses a reduced-motion-aware resizable animation inspired by the free Aceternity Resizable Navbar pattern. The shared Button API also renders the gold moving-border effect across site buttons.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The official Aceternity registry is configured in `components.json`. Its CLI install was attempted but this environment denied the registry network connection. The 3D Card source was reviewed from the official public registry and manually adapted to this app. `clsx` and `tailwind-merge` were added for the typed shared `cn()` utility; `motion` was already installed.
 
-## Learn More
+Existing shadcn/Radix components remain where they provide working behavior or accessibility: Dialog and Command for product search, Sheet for the mobile menu, Accordion for FAQs, Embla for reviews, and Button as the shared button API. These preserve focus handling, Escape behavior, keyboard navigation, and existing routes. Sonner remains for notifications. Unused UI files and packages have not been deleted while these imports remain.
 
-To learn more about Next.js, take a look at the following resources:
+See [the migration map](docs/ui-migration.md) for the current status and retained dependencies. See [Phase 03 asset requirements](docs/phase-03-assets.md) for client assets and content requiring verification.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Future integrations
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Google Sheets configuration placeholders are documented in `.env.example`. Integration work remains for a later phase; no API calls or secrets are included here.
 
-## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

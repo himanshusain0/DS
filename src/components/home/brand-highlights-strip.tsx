@@ -1,0 +1,3 @@
+﻿import { Scissors, Sparkles, BriefcaseBusiness } from "lucide-react";
+const highlights=[{label:"Professional Hair Care",icon:Scissors},{label:"Advance Repair Range",icon:Sparkles},{label:"Salon and Business Enquiries",icon:BriefcaseBusiness}];
+export function BrandHighlightsStrip(){return <section aria-label="Brand highlights" className="border-y border-border/70 bg-background"><div className="container-page grid gap-4 py-5 sm:grid-cols-3 sm:gap-6">{highlights.map(({label,icon:Icon})=><div key={label} className="flex items-center justify-center gap-3 text-center text-xs font-semibold uppercase tracking-[.12em] text-[#514943]"><Icon size={18} className="shrink-0 text-primary" aria-hidden="true"/><span>{label}</span></div>)}</div></section>}

@@ -1,0 +1,1 @@
+export function AnnouncementBar() { return <div className="bg-primary px-4 py-2 text-center text-xs font-medium tracking-[.12em] text-[var(--brand-ivory)] sm:text-sm">Professional Hair Care. Premium Experience.</div> }

@@ -1,26 +1,78 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-brand-burgundy: var(--brand-burgundy);
+  --color-brand-gold: var(--brand-gold);
+  --color-brand-ivory: var(--brand-ivory);
+  --color-brand-warm-beige: var(--brand-warm-beige);
+  --color-brand-champagne: var(--brand-champagne);
+  --color-brand-blue: var(--brand-blue);
+  --color-brand-black: var(--brand-black);
+  --color-brand-espresso: var(--brand-espresso);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: var(--font-manrope);
+  --font-heading: var(--font-cormorant);
+  --radius-sm: calc(var(--radius) * .6);
+  --radius-md: calc(var(--radius) * .8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --font-weight-heading: 600;
+  --line-height-heading: 1.08;
+  --motion-fast: 160ms;
+  --motion-standard: 280ms;
+  --animate-accordion-down: accordion-down 200ms cubic-bezier(.16, 1, .3, 1);
+  --animate-accordion-up: accordion-up 160ms ease-in;
+  --focus-ring-width: 2px;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@keyframes accordion-down { from { height: 0; } to { height: var(--radix-accordion-content-height); } }
+@keyframes accordion-up { from { height: var(--radix-accordion-content-height); } to { height: 0; } }
+:root {
+  --brand-burgundy: #701C35; --brand-gold: #C9A54E; --brand-ivory: #FAF5EB;
+  --brand-warm-beige: #F5EFE5; --brand-champagne: #E5D4BD; --brand-blue: #83C9DC;
+  --brand-black: #242424; --brand-espresso: #30241C; --brand-white: #FFFFFF;
+  --section-space: clamp(3.5rem, 7vw, 7rem); --content-width: 76rem; --radius-card: 1.75rem;
+  --shadow-card: 0 18px 50px -38px rgb(36 36 36 / 45%);
+  --background: #FAF5EB; --foreground: #242424; --card: #FFFFFF; --card-foreground: #242424;
+  --popover: #FFFFFF; --popover-foreground: #242424; --primary: #701C35; --primary-foreground: #FFFFFF;
+  --secondary: #F5EFE5; --secondary-foreground: #242424; --muted: #F5EFE5; --muted-foreground: #5A514C;
+  --accent: #C9A54E; --accent-foreground: #242424; --destructive: #B42318; --border: #D8CDBB;
+  --input: #D8CDBB; --ring: #701C35; --radius: .75rem;
+}
+* { @apply border-border outline-ring/50; }
+html { @apply font-sans; scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+body { @apply bg-background text-foreground; }
+:focus-visible { outline: var(--focus-ring-width) solid var(--ring); outline-offset: 3px; }
+.container-page { width: min(100% - 2rem, var(--content-width)); margin-inline: auto; }
+.section-space { padding-block: var(--section-space); }
+@media (min-width: 768px) { .container-page { width: min(100% - 4rem, 76rem); } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  [data-slot="accordion-content"] { animation: none !important; }
 }
